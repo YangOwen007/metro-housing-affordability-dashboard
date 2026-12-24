@@ -1,0 +1,17 @@
+{
+  "years": [2021, 2022, 2023, 2024, 2025],
+  "metros": [
+    { "id": "austin-tx", "cbsaCode": "12420", "name": "Austin", "state": "TX" },
+    { "id": "miami-fl", "cbsaCode": "33100", "name": "Miami", "state": "FL" },
+    { "id": "san-diego-ca", "cbsaCode": "41740", "name": "San Diego", "state": "CA" },
+    { "id": "seattle-wa", "cbsaCode": "42660", "name": "Seattle", "state": "WA" },
+    { "id": "atlanta-ga", "cbsaCode": "12060", "name": "Atlanta", "state": "GA" },
+    { "id": "boston-ma", "cbsaCode": "14460", "name": "Boston", "state": "MA" },
+    { "id": "chicago-il", "cbsaCode": "16980", "name": "Chicago", "state": "IL" },
+    { "id": "dallas-tx", "cbsaCode": "19100", "name": "Dallas", "state": "TX" },
+    { "id": "denver-co", "cbsaCode": "19740", "name": "Denver", "state": "CO" },
+    { "id": "los-angeles-ca", "cbsaCode": "31080", "name": "Los Angeles", "state": "CA" },
+    { "id": "new-york-ny", "cbsaCode": "35620", "name": "New York", "state": "NY" },
+    { "id": "washington-dc", "cbsaCode": "47900", "name": "Washington", "state": "DC" }
+  ]
+}

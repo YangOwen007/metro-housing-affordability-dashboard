@@ -1,34 +1,90 @@
 {
-  "updatedAt": "2026-07-17T17:30:38.210598+00:00",
-  "source": "U.S. Census ACS 1-year estimates (2021-2024 metro snapshots)",
+  "updatedAt": "2026-12-23T19:06:30.704655+00:00",
+  "source": "U.S. Census ACS 1-year estimates (2021-2025 metro snapshots)",
   "regions": [
     {
       "id": "austin-tx",
       "cbsaCode": "12420",
       "name": "Austin",
       "state": "TX",
-      "populationLabel": "Large metro"
+      "populationLabel": "Metro area"
     },
     {
       "id": "miami-fl",
       "cbsaCode": "33100",
       "name": "Miami",
       "state": "FL",
-      "populationLabel": "Large metro"
+      "populationLabel": "Metro area"
     },
     {
       "id": "san-diego-ca",
       "cbsaCode": "41740",
       "name": "San Diego",
       "state": "CA",
-      "populationLabel": "Large metro"
+      "populationLabel": "Metro area"
     },
     {
       "id": "seattle-wa",
       "cbsaCode": "42660",
       "name": "Seattle",
       "state": "WA",
-      "populationLabel": "Large metro"
+      "populationLabel": "Metro area"
+    },
+    {
+      "id": "atlanta-ga",
+      "cbsaCode": "12060",
+      "name": "Atlanta",
+      "state": "GA",
+      "populationLabel": "Metro area"
+    },
+    {
+      "id": "boston-ma",
+      "cbsaCode": "14460",
+      "name": "Boston",
+      "state": "MA",
+      "populationLabel": "Metro area"
+    },
+    {
+      "id": "chicago-il",
+      "cbsaCode": "16980",
+      "name": "Chicago",
+      "state": "IL",
+      "populationLabel": "Metro area"
+    },
+    {
+      "id": "dallas-tx",
+      "cbsaCode": "19100",
+      "name": "Dallas",
+      "state": "TX",
+      "populationLabel": "Metro area"
+    },
+    {
+      "id": "denver-co",
+      "cbsaCode": "19740",
+      "name": "Denver",
+      "state": "CO",
+      "populationLabel": "Metro area"
+    },
+    {
+      "id": "los-angeles-ca",
+      "cbsaCode": "31080",
+      "name": "Los Angeles",
+      "state": "CA",
+      "populationLabel": "Metro area"
+    },
+    {
+      "id": "new-york-ny",
+      "cbsaCode": "35620",
+      "name": "New York",
+      "state": "NY",
+      "populationLabel": "Metro area"
+    },
+    {
+      "id": "washington-dc",
+      "cbsaCode": "47900",
+      "name": "Washington",
+      "state": "DC",
+      "populationLabel": "Metro area"
     }
   ],
   "observations": [
@@ -69,6 +125,78 @@
       "affordabilityPressure": 20.41
     },
     {
+      "regionId": "atlanta-ga",
+      "date": "2021-01-01T00:00:00.000Z",
+      "medianRent": 1370.0,
+      "medianHomeValue": 300000.0,
+      "medianIncome": 77589.0,
+      "vacancyRate": 7.09,
+      "affordabilityPressure": 21.19
+    },
+    {
+      "regionId": "boston-ma",
+      "date": "2021-01-01T00:00:00.000Z",
+      "medianRent": 1718.0,
+      "medianHomeValue": 561500.0,
+      "medianIncome": 100750.0,
+      "vacancyRate": 6.27,
+      "affordabilityPressure": 20.46
+    },
+    {
+      "regionId": "chicago-il",
+      "date": "2021-01-01T00:00:00.000Z",
+      "medianRent": 1225.0,
+      "medianHomeValue": 281100.0,
+      "medianIncome": 78166.0,
+      "vacancyRate": 7.22,
+      "affordabilityPressure": 18.81
+    },
+    {
+      "regionId": "dallas-tx",
+      "date": "2021-01-01T00:00:00.000Z",
+      "medianRent": 1304.0,
+      "medianHomeValue": 294900.0,
+      "medianIncome": 75975.0,
+      "vacancyRate": 6.07,
+      "affordabilityPressure": 20.6
+    },
+    {
+      "regionId": "denver-co",
+      "date": "2021-01-01T00:00:00.000Z",
+      "medianRent": 1605.0,
+      "medianHomeValue": 519600.0,
+      "medianIncome": 90716.0,
+      "vacancyRate": 5.76,
+      "affordabilityPressure": 21.23
+    },
+    {
+      "regionId": "los-angeles-ca",
+      "date": "2021-01-01T00:00:00.000Z",
+      "medianRent": 1786.0,
+      "medianHomeValue": 748700.0,
+      "medianIncome": 82503.0,
+      "vacancyRate": 6.44,
+      "affordabilityPressure": 25.98
+    },
+    {
+      "regionId": "new-york-ny",
+      "date": "2021-01-01T00:00:00.000Z",
+      "medianRent": 1600.0,
+      "medianHomeValue": 533700.0,
+      "medianIncome": 84409.0,
+      "vacancyRate": 8.46,
+      "affordabilityPressure": 22.75
+    },
+    {
+      "regionId": "washington-dc",
+      "date": "2021-01-01T00:00:00.000Z",
+      "medianRent": 1762.0,
+      "medianHomeValue": 497800.0,
+      "medianIncome": 110355.0,
+      "vacancyRate": 5.57,
+      "affordabilityPressure": 19.16
+    },
+    {
       "regionId": "austin-tx",
       "date": "2022-01-01T00:00:00.000Z",
       "medianRent": 1599.0,
@@ -103,6 +231,78 @@
       "medianIncome": 106909.0,
       "vacancyRate": 5.74,
       "affordabilityPressure": 20.74
+    },
+    {
+      "regionId": "atlanta-ga",
+      "date": "2022-01-01T00:00:00.000Z",
+      "medianRent": 1549.0,
+      "medianHomeValue": 362600.0,
+      "medianIncome": 84876.0,
+      "vacancyRate": 7.11,
+      "affordabilityPressure": 21.9
+    },
+    {
+      "regionId": "boston-ma",
+      "date": "2022-01-01T00:00:00.000Z",
+      "medianRent": 1859.0,
+      "medianHomeValue": 618100.0,
+      "medianIncome": 104299.0,
+      "vacancyRate": 5.61,
+      "affordabilityPressure": 21.39
+    },
+    {
+      "regionId": "chicago-il",
+      "date": "2022-01-01T00:00:00.000Z",
+      "medianRent": 1294.0,
+      "medianHomeValue": 301300.0,
+      "medianIncome": 82914.0,
+      "vacancyRate": 6.11,
+      "affordabilityPressure": 18.73
+    },
+    {
+      "regionId": "dallas-tx",
+      "date": "2022-01-01T00:00:00.000Z",
+      "medianRent": 1467.0,
+      "medianHomeValue": 349500.0,
+      "medianIncome": 82823.0,
+      "vacancyRate": 6.07,
+      "affordabilityPressure": 21.25
+    },
+    {
+      "regionId": "denver-co",
+      "date": "2022-01-01T00:00:00.000Z",
+      "medianRent": 1749.0,
+      "medianHomeValue": 596800.0,
+      "medianIncome": 98975.0,
+      "vacancyRate": 5.21,
+      "affordabilityPressure": 21.21
+    },
+    {
+      "regionId": "los-angeles-ca",
+      "date": "2022-01-01T00:00:00.000Z",
+      "medianRent": 1887.0,
+      "medianHomeValue": 847400.0,
+      "medianIncome": 87743.0,
+      "vacancyRate": 6.0,
+      "affordabilityPressure": 25.81
+    },
+    {
+      "regionId": "new-york-ny",
+      "date": "2022-01-01T00:00:00.000Z",
+      "medianRent": 1685.0,
+      "medianHomeValue": 578800.0,
+      "medianIncome": 91562.0,
+      "vacancyRate": 7.37,
+      "affordabilityPressure": 22.08
+    },
+    {
+      "regionId": "washington-dc",
+      "date": "2022-01-01T00:00:00.000Z",
+      "medianRent": 1864.0,
+      "medianHomeValue": 553100.0,
+      "medianIncome": 117432.0,
+      "vacancyRate": 4.98,
+      "affordabilityPressure": 19.05
     },
     {
       "regionId": "austin-tx",
@@ -141,6 +341,78 @@
       "affordabilityPressure": 21.29
     },
     {
+      "regionId": "atlanta-ga",
+      "date": "2023-01-01T00:00:00.000Z",
+      "medianRent": 1701.0,
+      "medianHomeValue": 383600.0,
+      "medianIncome": 86505.0,
+      "vacancyRate": 7.76,
+      "affordabilityPressure": 23.6
+    },
+    {
+      "regionId": "boston-ma",
+      "date": "2023-01-01T00:00:00.000Z",
+      "medianRent": 2000.0,
+      "medianHomeValue": 646600.0,
+      "medianIncome": 110697.0,
+      "vacancyRate": 5.88,
+      "affordabilityPressure": 21.68
+    },
+    {
+      "regionId": "chicago-il",
+      "date": "2023-01-01T00:00:00.000Z",
+      "medianRent": 1390.0,
+      "medianHomeValue": 316500.0,
+      "medianIncome": 87071.0,
+      "vacancyRate": 6.14,
+      "affordabilityPressure": 19.16
+    },
+    {
+      "regionId": "dallas-tx",
+      "date": "2023-01-01T00:00:00.000Z",
+      "medianRent": 1638.0,
+      "medianHomeValue": 373900.0,
+      "medianIncome": 86860.0,
+      "vacancyRate": 6.71,
+      "affordabilityPressure": 22.63
+    },
+    {
+      "regionId": "denver-co",
+      "date": "2023-01-01T00:00:00.000Z",
+      "medianRent": 1898.0,
+      "medianHomeValue": 611300.0,
+      "medianIncome": 103055.0,
+      "vacancyRate": 5.14,
+      "affordabilityPressure": 22.1
+    },
+    {
+      "regionId": "los-angeles-ca",
+      "date": "2023-01-01T00:00:00.000Z",
+      "medianRent": 1993.0,
+      "medianHomeValue": 867200.0,
+      "medianIncome": 91960.0,
+      "vacancyRate": 5.92,
+      "affordabilityPressure": 26.01
+    },
+    {
+      "regionId": "new-york-ny",
+      "date": "2023-01-01T00:00:00.000Z",
+      "medianRent": 1764.0,
+      "medianHomeValue": 610200.0,
+      "medianIncome": 95220.0,
+      "vacancyRate": 7.34,
+      "affordabilityPressure": 22.23
+    },
+    {
+      "regionId": "washington-dc",
+      "date": "2023-01-01T00:00:00.000Z",
+      "medianRent": 1945.0,
+      "medianHomeValue": 574000.0,
+      "medianIncome": 121469.0,
+      "vacancyRate": 4.85,
+      "affordabilityPressure": 19.21
+    },
+    {
       "regionId": "austin-tx",
       "date": "2024-01-01T00:00:00.000Z",
       "medianRent": 1784.0,
@@ -175,23 +447,187 @@
       "medianIncome": 112388.0,
       "vacancyRate": 5.36,
       "affordabilityPressure": 21.89
+    },
+    {
+      "regionId": "atlanta-ga",
+      "date": "2024-01-01T00:00:00.000Z",
+      "medianRent": 1770.0,
+      "medianHomeValue": 402100.0,
+      "medianIncome": 92344.0,
+      "vacancyRate": 7.11,
+      "affordabilityPressure": 23.0
+    },
+    {
+      "regionId": "boston-ma",
+      "date": "2024-01-01T00:00:00.000Z",
+      "medianRent": 2093.0,
+      "medianHomeValue": 681100.0,
+      "medianIncome": 117825.0,
+      "vacancyRate": 5.36,
+      "affordabilityPressure": 21.32
+    },
+    {
+      "regionId": "chicago-il",
+      "date": "2024-01-01T00:00:00.000Z",
+      "medianRent": 1469.0,
+      "medianHomeValue": 339700.0,
+      "medianIncome": 90770.0,
+      "vacancyRate": 5.95,
+      "affordabilityPressure": 19.42
+    },
+    {
+      "regionId": "dallas-tx",
+      "date": "2024-01-01T00:00:00.000Z",
+      "medianRent": 1718.0,
+      "medianHomeValue": 389500.0,
+      "medianIncome": 92733.0,
+      "vacancyRate": 6.88,
+      "affordabilityPressure": 22.23
+    },
+    {
+      "regionId": "denver-co",
+      "date": "2024-01-01T00:00:00.000Z",
+      "medianRent": 1943.0,
+      "medianHomeValue": 631000.0,
+      "medianIncome": 108046.0,
+      "vacancyRate": 4.74,
+      "affordabilityPressure": 21.58
+    },
+    {
+      "regionId": "los-angeles-ca",
+      "date": "2024-01-01T00:00:00.000Z",
+      "medianRent": 2114.0,
+      "medianHomeValue": 908500.0,
+      "medianIncome": 96405.0,
+      "vacancyRate": 5.88,
+      "affordabilityPressure": 26.31
+    },
+    {
+      "regionId": "new-york-ny",
+      "date": "2024-01-01T00:00:00.000Z",
+      "medianRent": 1851.0,
+      "medianHomeValue": 648800.0,
+      "medianIncome": 99852.0,
+      "vacancyRate": 7.91,
+      "affordabilityPressure": 22.24
+    },
+    {
+      "regionId": "washington-dc",
+      "date": "2024-01-01T00:00:00.000Z",
+      "medianRent": 2037.0,
+      "medianHomeValue": 604800.0,
+      "medianIncome": 126244.0,
+      "vacancyRate": 5.28,
+      "affordabilityPressure": 19.36
+    },
+    {
+      "regionId": "austin-tx",
+      "date": "2025-01-01T00:00:00.000Z",
+      "medianRent": 1741.0,
+      "medianHomeValue": 459900.0,
+      "medianIncome": 102427.0,
+      "vacancyRate": 6.18,
+      "affordabilityPressure": 20.4
+    },
+    {
+      "regionId": "miami-fl",
+      "date": "2025-01-01T00:00:00.000Z",
+      "medianRent": 2151.0,
+      "medianHomeValue": 525700.0,
+      "medianIncome": 83261.0,
+      "vacancyRate": 11.93,
+      "affordabilityPressure": 31.0
+    },
+    {
+      "regionId": "san-diego-ca",
+      "date": "2025-01-01T00:00:00.000Z",
+      "medianRent": 2416.0,
+      "medianHomeValue": 927700.0,
+      "medianIncome": 110941.0,
+      "vacancyRate": 6.76,
+      "affordabilityPressure": 26.13
+    },
+    {
+      "regionId": "seattle-wa",
+      "date": "2025-01-01T00:00:00.000Z",
+      "medianRent": 2121.0,
+      "medianHomeValue": 771100.0,
+      "medianIncome": 120018.0,
+      "vacancyRate": 6.06,
+      "affordabilityPressure": 21.21
+    },
+    {
+      "regionId": "atlanta-ga",
+      "date": "2025-01-01T00:00:00.000Z",
+      "medianRent": 1813.0,
+      "medianHomeValue": 407900.0,
+      "medianIncome": 94096.0,
+      "vacancyRate": 6.91,
+      "affordabilityPressure": 23.12
+    },
+    {
+      "regionId": "boston-ma",
+      "date": "2025-01-01T00:00:00.000Z",
+      "medianRent": 2221.0,
+      "medianHomeValue": 713900.0,
+      "medianIncome": 118759.0,
+      "vacancyRate": 5.67,
+      "affordabilityPressure": 22.44
+    },
+    {
+      "regionId": "chicago-il",
+      "date": "2025-01-01T00:00:00.000Z",
+      "medianRent": 1620.0,
+      "medianHomeValue": 347700.0,
+      "medianIncome": 93989.0,
+      "vacancyRate": 5.97,
+      "affordabilityPressure": 20.68
+    },
+    {
+      "regionId": "dallas-tx",
+      "date": "2025-01-01T00:00:00.000Z",
+      "medianRent": 1744.0,
+      "medianHomeValue": 392000.0,
+      "medianIncome": 94702.0,
+      "vacancyRate": 7.23,
+      "affordabilityPressure": 22.1
+    },
+    {
+      "regionId": "denver-co",
+      "date": "2025-01-01T00:00:00.000Z",
+      "medianRent": 1944.0,
+      "medianHomeValue": 626500.0,
+      "medianIncome": 107733.0,
+      "vacancyRate": 5.63,
+      "affordabilityPressure": 21.65
+    },
+    {
+      "regionId": "los-angeles-ca",
+      "date": "2025-01-01T00:00:00.000Z",
+      "medianRent": 2170.0,
+      "medianHomeValue": 925900.0,
+      "medianIncome": 100145.0,
+      "vacancyRate": 6.18,
+      "affordabilityPressure": 26.0
+    },
+    {
+      "regionId": "new-york-ny",
+      "date": "2025-01-01T00:00:00.000Z",
+      "medianRent": 1932.0,
+      "medianHomeValue": 691700.0,
+      "medianIncome": 102139.0,
+      "vacancyRate": 7.84,
+      "affordabilityPressure": 22.7
+    },
+    {
+      "regionId": "washington-dc",
+      "date": "2025-01-01T00:00:00.000Z",
+      "medianRent": 2168.0,
+      "medianHomeValue": 612500.0,
+      "medianIncome": 131346.0,
+      "vacancyRate": 5.3,
+      "affordabilityPressure": 19.81
     }
   ],
-  "insights": [
-    {
-      "id": "highest-rent-burden",
-      "title": "Miami has the highest rent / income ratio in this selection.",
-      "detail": "Annualized median gross rent divided by median household income is 31.0%. This ratio of medians does not measure individual renter cost burden."
-    },
-    {
-      "id": "fastest-income-growth",
-      "title": "Miami has the largest percentage income increase in this selection.",
-      "detail": "Median household income changed by 26.3% from the first to the last selected observation, without adjustment for inflation."
-    },
-    {
-      "id": "tightest-vacancy",
-      "title": "Seattle has the lowest total housing vacancy rate in this selection.",
-      "detail": "5.4% of housing units are vacant, including seasonal and other vacancies. This is not the rental vacancy rate or active listing inventory."
-    }
-  ]
+  "insights": []
 }

@@ -1,5 +1,25 @@
 # Public review and deployment assessment
 
+## Current follow-up: December 23, 2026
+
+The December recruiting-readiness pass is local and unpublished. It preserves the earlier legal work and existing architecture, and supersedes the dependency counts and dataset size in the historical October assessment below.
+
+- Coverage expanded to 12 configured metros across 2021-2025: 60 annual observations. Live Census ingestion and exact offline replay passed; coverage is not a claim of statistical accuracy.
+- Added validated shareable URL filters, indexed comparisons, filtered CSV export with formula-leading string protection, and rent-minus-income growth analysis with explicit percentage-point units.
+- Added a checked-in quality report, complete-grid validation, bounded transient-request retries, and a CI replay consistency gate.
+- Added SQL `LAG` analysis and independent calculation checks in an isolated PostgreSQL schema. Migration, repeated imports and all 60 SQL results passed without modifying existing application tables.
+- Updated Next.js and audited transitive dependencies. The registry audit reported zero known advisories on this date, with none suppressed. Cross-range overrides require continued compatibility testing; see [ENGINEERING.md](ENGINEERING.md). This is not a security certification.
+- Local verification passed: 11 Node tests, 7 Python tests, lint, generated Prisma client, typecheck, production build, dataset replay check, isolated database integration, HTTP success/error checks for CSV filters, legal routes and health, and `git diff --check`.
+- The heuristic secret scan checked 286 files/history blobs/build artifacts with zero potential findings. It is not a complete credential detector.
+- Native Chrome visual inspection covered the desktop layout and 400px emulation of the comparison controls and KPI layout. This was not a full accessibility, cross-browser or real-device audit. The older screenshot below documents the October UI, not today's expanded dataset.
+- Added an architecture walkthrough and an honest portfolio/demo guide. No production traffic, performance gains, forecasting accuracy or large-scale processing claims were added.
+
+No commit, push, deployment, GitHub metadata change or new remote CI run was performed. Before publication, review the local diff, publish with owner approval, run GitHub CI, verify host-specific privacy/logging practices, provision a preview, and test its public URL. Margins of error, inflation adjustment and geographic comparability remain analytical limitations. Recharts 2 and ESLint 9 still warrant measured support-version upgrades.
+
+## Historical Assessment
+
+Follow-up October 15, 2026: the owner approved an MIT license for original contributions, a prominent Census non-endorsement notice, public legal/disclaimer pages, data provenance, and generated third-party license delivery. Contact: yangowen.projects@gmail.com. Host-specific privacy facts still require verification before deployment. The historical findings below describe the earlier review; missing-license statements there are no longer the current state. Legal changes are local until separately approved for commit/publication.
+
 Reviewed October 6, 2026. Baseline: commit `356d237` on `main`, with a clean working tree. This assessment describes specific checks, not a security certification or a claim of employment readiness.
 
 ## Overall assessment

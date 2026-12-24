@@ -32,6 +32,10 @@ No domain is necessary for a provider preview URL. Set a README demo link/homepa
 
 ## Post-deploy verification
 
+Before publishing, review `PRIVACY.md` and `/privacy` against the actual hosting provider, request/security logs, retention, cookies, international processing and mailbox handling. Vercel remains the intended target, not a verified deployment. The legal contact is yangowen.projects@gmail.com. Do not treat the provisional host-details statement as a completed privacy assessment. Review Vercel's current Hobby eligibility, content-use/model-training settings, terms, AUP and processor arrangements before importing the repository.
+
+The build generates `/legal/project-license.txt`, `/legal/third-party-notices.txt` and `/legal/data-sources.txt` from installed dependencies and project documents. Verify these return 200 with the deployed artifact, and that `/privacy`, `/terms`, `/legal` and the prominent Census non-endorsement notice are accessible. Preserve notices with releases. If distributing native binaries or containers, separately fulfill applicable LGPL/source/relinking requirements; this notice generation does not supply corresponding source.
+
 Replace `YOUR_HOST` with the actual deployment URL:
 
 ```sh
@@ -42,7 +46,7 @@ curl -I https://YOUR_HOST/
 
 PowerShell alternative: `Invoke-RestMethod https://YOUR_HOST/api/health`.
 
-Health must return 200, `ok: true`, `resolvedSource: file`, and four regions. Confirm API dates/metrics, change each chart metric and year range, compare different metros, and test keyboard controls and a narrow mobile viewport. Headers should include `X-Content-Type-Options: nosniff` and frame protection. Do not accept a green build alone as proof of working runtime data.
+Health must return 200, `ok: true`, `resolvedSource: file`, and 12 regions. Confirm API dates/metrics, actual/indexed charts, shared URLs, CSV downloads and invalid-query 400 responses. Test keyboard controls and a narrow mobile viewport. Headers should include `X-Content-Type-Options: nosniff` and frame protection. Do not accept a green build alone as proof of working runtime data.
 
 ## Optional PostgreSQL deployment
 
@@ -67,7 +71,7 @@ Never reset a production database to resolve migration history. The repository d
 
 ## Refreshes, operations, and recovery
 
-For the file workflow, add `CENSUS_API_KEY` under GitHub repository Settings -> Secrets and variables -> Actions. Permit Actions to write repository contents if your policy allows it; branch protection may require a PR-based refresh instead. Trigger the workflow manually once and inspect the resulting data commit. It queries the fixed 2021-2024 window weekly, not the newest available year. It does not import into PostgreSQL. Verify a provider rebuild occurred after a data change; otherwise manually redeploy.
+For the file workflow, add `CENSUS_API_KEY` under GitHub repository Settings -> Secrets and variables -> Actions. Permit Actions to write repository contents if your policy allows it; branch protection may require a PR-based refresh instead. Trigger the workflow manually once and inspect the resulting data commit. It queries the configured 2021-2025 window weekly; adding a vintage requires reviewing the config, not merely changing the current date. It does not import into PostgreSQL. Verify a provider rebuild occurred after a data change; otherwise manually redeploy.
 
 Monitor `/api/health` and server errors. `auto` logs a generic fallback event; use strict `database` mode when database availability is required. Public read routes have no in-app rate limiter; configure request limits on the hosting platform as needed.
 

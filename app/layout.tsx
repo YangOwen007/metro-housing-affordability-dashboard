@@ -3,9 +3,9 @@ import "./globals.css";
 
 // Central metadata keeps the portfolio project presentation polished from day one.
 export const metadata: Metadata = {
-  title: "Housing + Rent Trends Dashboard",
+  title: "Metro Housing Affordability | Rent vs. Income",
   description:
-    "Compare annual Census ACS rent, home value, income, and housing vacancy estimates across four U.S. metro areas."
+    "Compare 2021-2025 Census ACS estimates across 12 U.S. metros. Explore rent versus income growth, indexed trends, and downloadable data."
 };
 
 export default function RootLayout({

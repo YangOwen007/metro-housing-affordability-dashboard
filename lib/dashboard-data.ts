@@ -76,7 +76,8 @@ export function buildComparisonSeries(
   regionIds: string[],
   startYear: number,
   endYear: number,
-  metric: MetricKey
+  metric: MetricKey,
+  view: "values" | "indexed" = "values"
 ) {
   const regionNames = new Map(dataset.regions.map((region) => [region.id, region.name]));
   const rowsByYear = new Map<number, Record<string, number | string>>();
@@ -91,7 +92,10 @@ export function buildComparisonSeries(
     for (const observation of filteredObservations) {
       const year = new Date(observation.date).getUTCFullYear();
       const currentRow = rowsByYear.get(year) ?? { year: year.toString() };
-      currentRow[regionId] = observation[metric];
+      const baseline = filteredObservations[0][metric];
+      if (view === "values" || baseline !== 0) {
+        currentRow[regionId] = view === "indexed" ? observation[metric] / baseline * 100 : observation[metric];
+      }
       currentRow[`${regionId}Label`] = regionNames.get(regionId) ?? regionId;
       rowsByYear.set(year, currentRow);
     }
@@ -100,6 +104,29 @@ export function buildComparisonSeries(
   return Array.from(rowsByYear.entries())
     .sort((left, right) => left[0] - right[0])
     .map(([, row]) => row);
+}
+
+// Percentage-point difference in growth rates, not a household-level burden estimate.
+export function buildGrowthComparison(dataset: DashboardDataset, startYear: number, endYear: number) {
+  if (startYear === endYear) return [];
+  return dataset.regions.flatMap((region) => {
+    const series = filterObservationsByYearRange(getObservationsForRegion(dataset, region.id), startYear, endYear);
+    const first = series[0], last = series.at(-1);
+    // Comparable endpoints matter: never rank one metro on a shorter window.
+    if (!first || !last || new Date(first.date).getUTCFullYear() !== startYear ||
+        new Date(last.date).getUTCFullYear() !== endYear || first.medianRent === 0) return [];
+    const rentGrowth = (last.medianRent / first.medianRent - 1) * 100;
+    const incomeGrowth = (last.medianIncome / first.medianIncome - 1) * 100;
+    return [{ region, rentGrowth, incomeGrowth, gap: rentGrowth - incomeGrowth }];
+  }).sort((a, b) => b.gap - a.gap || a.region.name.localeCompare(b.region.name));
+}
+
+// Completeness is distinct from accuracy: a full grid does not establish significance.
+export function getDatasetCoverage(dataset: DashboardDataset) {
+  const years = getAvailableYears(dataset);
+  const expected = years.length * dataset.regions.length;
+  const observed = new Set(dataset.observations.map((record) => `${record.regionId}:${new Date(record.date).getUTCFullYear()}`)).size;
+  return { years, expected, observed, percent: expected ? observed / expected * 100 : 0 };
 }
 
 // We use a simple first-vs-last comparison to keep the KPI story easy to understand.

@@ -2,13 +2,15 @@
   "name": "housing-rent-trends-dashboard",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "packageManager": "pnpm@10.17.1",
   "engines": {
     "node": ">=22 <25"
   },
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && next build",
+    "build": "node scripts/generate_notices.mjs && prisma generate && next build",
+    "notices:generate": "node scripts/generate_notices.mjs",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -22,11 +24,13 @@
     "db:migrate": "node scripts/run_prisma_command.mjs migrate deploy",
     "db:import": "node scripts/import_dashboard_to_db.mjs",
     "data:refresh": "python scripts/fetch_housing_data.py",
+    "data:replay": "python scripts/fetch_housing_data.py --offline",
+    "data:check": "python scripts/fetch_housing_data.py --check",
     "data:refresh:ci": "python scripts/fetch_housing_data.py"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
-    "next": "^15.5.27",
+    "next": "^15.5.31",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "recharts": "^2.15.0"
@@ -37,7 +41,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "eslint": "^9.0.0",
-    "eslint-config-next": "^15.5.27",
+    "eslint-config-next": "^15.5.31",
     "prisma": "^6.19.3",
     "typescript": "^5.7.0"
   }

@@ -75,8 +75,9 @@ a {
 }
 
 .hero-card h1 {
-  font-size: clamp(2.6rem, 5vw, 4.7rem);
-  max-width: 10ch;
+  font-size: clamp(2.5rem, 4.5vw, 4.4rem);
+  max-width: 18ch;
+  line-height: 1.04;
 }
 
 .hero-copy,
@@ -106,7 +107,6 @@ a {
 .selection-context span,
 .eyebrow,
 .field-group label,
-th,
 td span {
   display: block;
   color: var(--muted);
@@ -114,6 +114,20 @@ td span {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+/* Preserve native table-cell layout and header associations. */
+th { color: var(--muted); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Legal notices remain readable and keyboard accessible within the existing design. */
+.source-notice { line-height: 1.6; font-size: 0.95rem; }
+.legal-footer p { margin-top: 0; line-height: 1.6; }
+.legal-footer nav { display: flex; flex-wrap: wrap; gap: 16px 24px; }
+.legal-shell { max-width: 900px; }
+.legal-copy { line-height: 1.75; overflow-wrap: anywhere; }
+.legal-copy h1 { line-height: 1.15; }
+.legal-copy h2 { margin-top: 28px; line-height: 1.3; }
+.legal-copy a, .legal-footer a { text-underline-offset: 3px; }
+.legal-date { color: var(--muted); }
 
 .hero-meta strong,
 .selection-context strong,
@@ -134,7 +148,7 @@ td strong,
 .toolbar-card {
   display: grid;
   gap: 16px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: 1.2fr 1.2fr 1.25fr 1.3fr 1fr;
   align-items: end;
 }
 
@@ -267,7 +281,7 @@ caption { text-align: left; color: var(--muted); padding-bottom: 12px; }
 .comparison-chip {
   display: grid;
   gap: 8px;
-  padding: 18px;
+  padding: 14px 18px;
   border-radius: 22px;
   border: 1px solid rgba(20, 33, 61, 0.08);
   background: rgba(255, 255, 255, 0.58);
@@ -340,12 +354,13 @@ td {
   .hero-card,
   .chart-grid,
   .toolbar-card,
-  .kpi-grid,
   .learning-grid,
   .comparison-card-grid,
   .comparison-selector-grid {
     grid-template-columns: 1fr;
   }
+  .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .comparison-selector-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 720px) {
@@ -369,6 +384,36 @@ td {
   }
 
   .hero-card h1 {
-    max-width: 12ch;
+    max-width: 18ch;
   }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .comparison-selector-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .comparison-chip { padding: 14px 12px; }
+  .kpi-label-row { flex-direction: column; }
+}
+
+/* Dataset evidence and analysis controls use the existing warm editorial palette. */
+.evidence-strip { display: grid; grid-template-columns: repeat(3, 1fr) 2fr; gap: 20px; padding: 8px 24px; align-items: center; }
+.evidence-strip strong { display: block; font-size: 1.9rem; letter-spacing: -0.04em; }
+.evidence-strip span, .evidence-strip p { color: var(--muted); font-size: 0.95rem; line-height: 1.55; }
+.dashboard-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.dashboard-actions p { flex: 1 1 350px; margin: 0; color: var(--muted); line-height: 1.6; }
+.action-button { display: inline-block; background: var(--text); color: #fffdf8; padding: 12px 18px; border: 1px solid var(--text); border-radius: 12px; text-decoration: none; font: inherit; cursor: pointer; }
+.action-button.secondary { background: transparent; color: var(--text); }
+.share-status { flex-basis: 100%; font-size: 0.9rem; color: var(--muted); }
+.share-status:empty { display: none; }
+.panel-copy { max-width: 48ch; margin-top: 0; }
+.growth-panel th[scope="row"] { text-transform: none; letter-spacing: normal; font-size: 1rem; }
+.metro-link { border: 0; background: transparent; text-decoration: underline; text-underline-offset: 4px; padding: 4px 0; color: var(--text); text-align: left; }
+.gap-value { display: inline-block; font-variant-numeric: tabular-nums; font-weight: bold; padding: 6px 10px; border-radius: 6px; }
+.gap-value.positive { background: #fff0dc; color: #744210; }
+.gap-value.negative { background: #e2f1f4; color: #17586f; }
+@media (max-width: 720px) {
+  .evidence-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 4px 8px; }
+  .evidence-strip p { grid-column: 1 / -1; margin: 4px 0; }
+  .evidence-strip strong { font-size: 1.6rem; }
+  .dashboard-actions .action-button { flex: 1; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; }
 }

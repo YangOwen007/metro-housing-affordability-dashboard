@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { censusNotice, estimatesNotice, legalContact } from "@/lib/legal";
 import {
   CartesianGrid,
   Line,
@@ -22,9 +24,13 @@ import {
   metricConfig
 } from "@/lib/dashboard-data";
 import type { DashboardDataset, MetricKey } from "@/types/dashboard";
+import { serializeFilters, type DashboardFilters } from "@/lib/dashboard-filters";
+import { buildGrowthComparison, getDatasetCoverage } from "@/lib/dashboard-data";
 
 type DashboardShellProps = {
   dataset: DashboardDataset;
+  initialFilters: DashboardFilters;
+  filterWarning?: string;
 };
 
 const metricOptions: MetricKey[] = [
@@ -36,14 +42,33 @@ const metricOptions: MetricKey[] = [
 ];
 
 // This component owns the interactive state so the server-rendered page can stay simple.
-export function DashboardShell({ dataset }: DashboardShellProps) {
+export function DashboardShell({ dataset, initialFilters, filterWarning }: DashboardShellProps) {
   const availableYears = getAvailableYears(dataset);
-  const defaultRegionIds = dataset.regions.slice(0, 2).map((region) => region.id);
-  const [selectedRegionId, setSelectedRegionId] = useState(dataset.regions[0]?.id ?? "");
-  const [comparisonRegionIds, setComparisonRegionIds] = useState<string[]>(defaultRegionIds);
-  const [selectedMetric, setSelectedMetric] = useState<MetricKey>("medianRent");
-  const [startYear, setStartYear] = useState<number>(availableYears[0] ?? 2021);
-  const [endYear, setEndYear] = useState<number>(availableYears.at(-1) ?? 2024);
+  const [selectedRegionId, setSelectedRegionId] = useState(initialFilters.regionId);
+  const [comparisonRegionIds, setComparisonRegionIds] = useState(initialFilters.comparisonRegionIds);
+  const [selectedMetric, setSelectedMetric] = useState<MetricKey>(initialFilters.metric);
+  const [startYear, setStartYear] = useState(initialFilters.startYear);
+  const [endYear, setEndYear] = useState(initialFilters.endYear);
+  const [chartView, setChartView] = useState(initialFilters.view);
+  const [shareStatus, setShareStatus] = useState("");
+  const coverage = getDatasetCoverage(dataset);
+  const growthComparison = buildGrowthComparison(dataset, startYear, endYear);
+  const filters: DashboardFilters = { regionId: selectedRegionId, comparisonRegionIds, metric: selectedMetric, startYear, endYear, view: chartView };
+
+  // Replace instead of pushing history on every control change; copied URLs remain reproducible.
+  useEffect(() => {
+    const query = serializeFilters({ regionId: selectedRegionId, comparisonRegionIds, metric: selectedMetric, startYear, endYear, view: chartView });
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}?${query}`);
+  }, [selectedRegionId, comparisonRegionIds, selectedMetric, startYear, endYear, chartView]);
+
+  async function copyComparisonLink() {
+    try {
+      await navigator.clipboard.writeText(`${window.location.origin}/?${serializeFilters(filters)}`);
+      setShareStatus("Comparison link copied.");
+    } catch {
+      setShareStatus("Copy the link from your browser address bar to share this comparison.");
+    }
+  }
 
   const activeRegion = dataset.regions.find((region) => region.id === selectedRegionId) ?? dataset.regions[0];
   const activeSeries = buildComparisonSeries(
@@ -51,7 +76,8 @@ export function DashboardShell({ dataset }: DashboardShellProps) {
     comparisonRegionIds,
     startYear,
     endYear,
-    selectedMetric
+    selectedMetric,
+    chartView
   );
   const summaryCards = metricOptions
     .map((metric) => {
@@ -109,12 +135,13 @@ export function DashboardShell({ dataset }: DashboardShellProps) {
     <main className="page-shell">
       <section className="hero-card">
         <div>
-          <p className="eyebrow">Annual Census ACS estimates</p>
-          <h1>Metro housing affordability dashboard</h1>
+          <p className="eyebrow">Metro housing affordability / Census ACS</p>
+          <h1>Where is rent outpacing income?</h1>
           <p className="hero-copy">
-            Explore how median rent, home values, income, vacancy rate, and rent / income ratios change across
-            major U.S. metros using normalized Census ACS data.
+            Compare annual rent and income trends across {dataset.regions.length} U.S. metros.
+            Explore the estimates, inspect the growth gap, and download the data behind your comparison.
           </p>
+          <p className="source-notice">{censusNotice}</p>
         </div>
         <div className="hero-meta">
           <div>
@@ -122,8 +149,8 @@ export function DashboardShell({ dataset }: DashboardShellProps) {
             <strong>{new Date(dataset.updatedAt).toLocaleDateString("en-US", { timeZone: "UTC" })}</strong>
           </div>
           <div>
-            <span>Metro areas</span>
-            <strong>{dataset.regions.length}</strong>
+            <span>Annual observations</span>
+            <strong>{coverage.observed} across {availableYears[0]}-{availableYears.at(-1)}</strong>
           </div>
           <div>
             <span>Data source</span>
@@ -132,9 +159,17 @@ export function DashboardShell({ dataset }: DashboardShellProps) {
         </div>
       </section>
 
+      <section className="evidence-strip" aria-label="Dataset coverage">
+        <div><strong>{dataset.regions.length}</strong><span>Metro areas</span></div>
+        <div><strong>{availableYears.length}</strong><span>Annual vintages</span></div>
+        <div><strong>{coverage.observed}/{coverage.expected}</strong><span>Metro-year coverage</span></div>
+        <p>Survey estimates, not real-time listings. Complete coverage does not imply statistical accuracy.</p>
+      </section>
+      {filterWarning && <p className="panel-card" role="status">{filterWarning}</p>}
+
       <section className="toolbar-card">
         <div className="field-group">
-          <label htmlFor="region">Metro</label>
+          <label htmlFor="region">KPI metro</label>
           <select
             id="region"
             value={selectedRegionId}
@@ -145,6 +180,14 @@ export function DashboardShell({ dataset }: DashboardShellProps) {
                 {region.name}, {region.state}
               </option>
             ))}
+          </select>
+        </div>
+
+        <div className="field-group">
+          <label htmlFor="chart-view">Chart scale</label>
+          <select id="chart-view" value={chartView} onChange={(event) => setChartView(event.target.value as DashboardFilters["view"])}>
+            <option value="values">Actual values</option>
+            <option value="indexed">Indexed (start = 100)</option>
           </select>
         </div>
 
@@ -212,6 +255,13 @@ export function DashboardShell({ dataset }: DashboardShellProps) {
         </div>
       </section>
 
+      <div className="dashboard-actions">
+        <p>Comparing {startYear}-{endYear}. Exports include all metrics for the compared metros and selected years.</p>
+        <a className="action-button" href={`/api/export?${serializeFilters(filters)}`}>Export CSV</a>
+        <button type="button" className="action-button secondary" onClick={copyComparisonLink}>Copy comparison link</button>
+        <span className="share-status" role="status">{shareStatus}</span>
+      </div>
+
       <section className="panel-card">
         <div className="panel-heading">
           <div>
@@ -266,12 +316,14 @@ export function DashboardShell({ dataset }: DashboardShellProps) {
               <div className="kpi-label-row">
                 <span>{config.label}</span>
                 <span className={`delta-pill ${direction}`}>
-                  {card.percentChange >= 0 ? "+" : ""}
-                  {card.percentChange.toFixed(1)}%
+                  {(card.metric === "vacancyRate" || card.metric === "affordabilityPressure")
+                    ? `${card.absoluteChange >= 0 ? "+" : ""}${card.absoluteChange.toFixed(1)} pp`
+                    : `${card.percentChange >= 0 ? "+" : ""}${card.percentChange.toFixed(1)}%`}
                 </span>
               </div>
               <strong>{config.formatter(card.end)}</strong>
-              <p>Changed from {config.formatter(card.start)} across the current ACS time window.</p>
+              <p>From {config.formatter(card.start)} in {startYear} to {endYear}.
+                {(card.metric === "vacancyRate" || card.metric === "affordabilityPressure") && " pp = percentage points."}</p>
             </article>
           );
         })}
@@ -282,11 +334,10 @@ export function DashboardShell({ dataset }: DashboardShellProps) {
           <div className="panel-heading">
             <div>
               <p className="eyebrow">Trend view</p>
-              <h2>{metricConfig[selectedMetric].label} over time</h2>
+              <h2>{metricConfig[selectedMetric].label} {chartView === "indexed" ? "growth index" : "over time"}</h2>
             </div>
             <p className="panel-copy">
-              The chart compares the selected metros across the chosen year window, while still relying on
-              the same normalized yearly records that drive the rest of the dashboard.
+              {chartView === "indexed" ? "Each metro starts at 100 in its first selected observation. A value of 120 means 20% growth, not a dollar amount or a percentage-point change." : "Actual annual estimates for the compared metros. Use the indexed scale to compare relative growth from different starting values."}
             </p>
           </div>
 
@@ -298,9 +349,9 @@ export function DashboardShell({ dataset }: DashboardShellProps) {
                   dataKey="year"
                   stroke="#5f6b85"
                 />
-                <YAxis stroke="#5f6b85" />
+                <YAxis stroke="#5f6b85" domain={chartView === "indexed" ? ["auto", "auto"] : [0, "auto"]} />
                 <Tooltip
-                  formatter={(value: number) => metricConfig[selectedMetric].formatter(value)}
+                  formatter={(value: number) => chartView === "indexed" ? `${value.toFixed(1)} index` : metricConfig[selectedMetric].formatter(value)}
                   labelFormatter={(value) => value.toString()}
                 />
                 <Legend />
@@ -339,6 +390,27 @@ export function DashboardShell({ dataset }: DashboardShellProps) {
         </article>
       </section>
 
+      <section className="panel-card growth-panel">
+        <div className="panel-heading">
+          <div><p className="eyebrow">Rent versus income / {startYear}-{endYear}</p><h2>Which metros have the widest growth gap?</h2></div>
+          <p className="panel-copy">Rent growth minus income growth, in percentage points. Positive means rent grew faster.
+            Nominal estimates; rankings do not establish statistical significance. Select a metro to inspect it.</p>
+        </div>
+        {growthComparison.length ? <div className="table-scroll"><table>
+          <caption>All tracked metros with matching endpoints, ordered by rent-minus-income growth.</caption>
+          <thead><tr><th scope="col">Metro</th><th scope="col">Rent growth</th><th scope="col">Income growth</th><th scope="col">Growth gap (pp)</th></tr></thead>
+          <tbody>{growthComparison.map(({ region, rentGrowth, incomeGrowth, gap }) => <tr key={region.id}>
+            <th scope="row"><button type="button" className="metro-link" onClick={() => {
+              setSelectedRegionId(region.id);
+              setComparisonRegionIds((current) => [region.id, ...current.filter((id) => id !== region.id)].slice(0, 2));
+            }}>{region.name}, {region.state}</button></th>
+            <td>{rentGrowth >= 0 ? "+" : ""}{rentGrowth.toFixed(1)}%</td>
+            <td>{incomeGrowth >= 0 ? "+" : ""}{incomeGrowth.toFixed(1)}%</td>
+            <td><span className={`gap-value ${gap >= 0 ? "positive" : "negative"}`}>{gap >= 0 ? "+" : ""}{gap.toFixed(1)} pp</span></td>
+          </tr>)}</tbody>
+        </table></div> : <p role="status">Choose at least two years with matching metro observations to compare growth.</p>}
+      </section>
+
       <section className="comparison-card-grid">
         {comparisonRegions.map((region) => {
           if (!region) {
@@ -366,8 +438,9 @@ export function DashboardShell({ dataset }: DashboardShellProps) {
                   </h2>
                 </div>
                 <span className={`delta-pill ${metricChange.absoluteChange >= 0 ? "up" : "down"}`}>
-                  {metricChange.percentChange >= 0 ? "+" : ""}
-                  {metricChange.percentChange.toFixed(1)}%
+                  {(selectedMetric === "vacancyRate" || selectedMetric === "affordabilityPressure")
+                    ? `${metricChange.absoluteChange >= 0 ? "+" : ""}${metricChange.absoluteChange.toFixed(1)} pp`
+                    : `${metricChange.percentChange >= 0 ? "+" : ""}${metricChange.percentChange.toFixed(1)}%`}
                 </span>
               </div>
               <div className="comparison-metric-grid">
@@ -409,13 +482,13 @@ export function DashboardShell({ dataset }: DashboardShellProps) {
             <caption>Selected metro estimates, {startYear}-{endYear}. Dollar amounts are nominal.</caption>
             <thead>
               <tr>
-                <th>Metro</th>
-                <th>Year</th>
-                <th>Median rent</th>
-                <th>Home value</th>
-                <th>Median income</th>
-                <th>Vacancy rate</th>
-                <th>Rent / income ratio</th>
+                <th scope="col">Metro</th>
+                <th scope="col">Year</th>
+                <th scope="col">Median rent</th>
+                <th scope="col">Home value</th>
+                <th scope="col">Median income</th>
+                <th scope="col">Vacancy rate</th>
+                <th scope="col">Rent / income ratio</th>
               </tr>
             </thead>
             <tbody>
@@ -463,7 +536,7 @@ export function DashboardShell({ dataset }: DashboardShellProps) {
         <div className="learning-grid">
           <div>
             <strong>Annual estimates</strong>
-            <p>ACS 1-year estimates cover metro areas, not just city boundaries. The fixed dataset covers 2021-2024 and does not include margins of error.</p>
+            <p>ACS 1-year estimates cover metro areas, not just city boundaries. This dataset covers {availableYears[0]}-{availableYears.at(-1)} and does not include margins of error.</p>
           </div>
           <div>
             <strong>Total housing vacancy</strong>
@@ -475,6 +548,15 @@ export function DashboardShell({ dataset }: DashboardShellProps) {
           </div>
         </div>
       </section>
+      <footer className="panel-card legal-footer">
+        <p>{estimatesNotice}</p>
+        <nav aria-label="Legal information">
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Use and data disclaimer</Link>
+          <Link href="/legal">Licenses and attribution</Link>
+          <a href={`mailto:${legalContact}`}>Contact</a>
+        </nav>
+      </footer>
     </main>
   );
 }

@@ -34,5 +34,77 @@
     "B25002_001E": "1734427",
     "B25002_003E": "106734",
     "metropolitan statistical area/micropolitan statistical area": "42660"
+  },
+  {
+    "NAME": "Atlanta-Sandy Springs-Roswell, GA Metro Area",
+    "B25064_001E": "1701",
+    "B25077_001E": "383600",
+    "B19013_001E": "86505",
+    "B25002_001E": "2538356",
+    "B25002_003E": "197073",
+    "metropolitan statistical area/micropolitan statistical area": "12060"
+  },
+  {
+    "NAME": "Boston-Cambridge-Newton, MA-NH Metro Area",
+    "B25064_001E": "2000",
+    "B25077_001E": "646600",
+    "B19013_001E": "110697",
+    "B25002_001E": "2071733",
+    "B25002_003E": "121780",
+    "metropolitan statistical area/micropolitan statistical area": "14460"
+  },
+  {
+    "NAME": "Chicago-Naperville-Elgin, IL-IN Metro Area",
+    "B25064_001E": "1390",
+    "B25077_001E": "316500",
+    "B19013_001E": "87071",
+    "B25002_001E": "3911902",
+    "B25002_003E": "240243",
+    "metropolitan statistical area/micropolitan statistical area": "16980"
+  },
+  {
+    "NAME": "Dallas-Fort Worth-Arlington, TX Metro Area",
+    "B25064_001E": "1638",
+    "B25077_001E": "373900",
+    "B19013_001E": "86860",
+    "B25002_001E": "3172287",
+    "B25002_003E": "212902",
+    "metropolitan statistical area/micropolitan statistical area": "19100"
+  },
+  {
+    "NAME": "Denver-Aurora-Centennial, CO Metro Area",
+    "B25064_001E": "1898",
+    "B25077_001E": "611300",
+    "B19013_001E": "103055",
+    "B25002_001E": "1312282",
+    "B25002_003E": "67387",
+    "metropolitan statistical area/micropolitan statistical area": "19740"
+  },
+  {
+    "NAME": "Los Angeles-Long Beach-Anaheim, CA Metro Area",
+    "B25064_001E": "1993",
+    "B25077_001E": "867200",
+    "B19013_001E": "91960",
+    "B25002_001E": "4828892",
+    "B25002_003E": "285894",
+    "metropolitan statistical area/micropolitan statistical area": "31080"
+  },
+  {
+    "NAME": "New York-Newark-Jersey City, NY-NJ Metro Area",
+    "B25064_001E": "1764",
+    "B25077_001E": "610200",
+    "B19013_001E": "95220",
+    "B25002_001E": "8083521",
+    "B25002_003E": "593023",
+    "metropolitan statistical area/micropolitan statistical area": "35620"
+  },
+  {
+    "NAME": "Washington-Arlington-Alexandria, DC-VA-MD-WV Metro Area",
+    "B25064_001E": "1945",
+    "B25077_001E": "574000",
+    "B19013_001E": "121469",
+    "B25002_001E": "2532369",
+    "B25002_003E": "122794",
+    "metropolitan statistical area/micropolitan statistical area": "47900"
   }
 ]

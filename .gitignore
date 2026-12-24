@@ -24,6 +24,9 @@ __pycache__
 *.pyc
 *.json.tmp
 
+# License text artifacts are regenerated for the installed build platform.
+public/legal/*.txt
+
 # OS files
 .DS_Store
 Thumbs.db

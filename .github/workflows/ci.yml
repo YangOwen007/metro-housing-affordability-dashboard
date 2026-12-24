@@ -34,6 +34,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - run: pnpm data:check
       - run: pnpm security:scan
       - run: pnpm build
       - run: pnpm security:scan --build
@@ -48,6 +49,10 @@ jobs:
           curl --fail --silent http://localhost:3000/api/health
           curl --fail --silent http://localhost:3000/api/dashboard > /tmp/dashboard.json
           curl --fail --silent http://localhost:3000/ > /tmp/dashboard.html
+          curl --fail --silent 'http://localhost:3000/api/export?compare=austin-tx,boston-ma&from=2023&to=2024' > /tmp/dashboard.csv
+          node -e "const fs=require('fs'); if(fs.readFileSync('/tmp/dashboard.csv','utf8').trim().split(/\r?\n/).length!==5)process.exit(1)"
+          status=$(curl --silent --output /tmp/invalid-filter.json --write-out '%{http_code}' 'http://localhost:3000/api/export?compare=invalid')
+          test "$status" = 400
   security:
     # Keep this gate visible; unresolved advisories must not prevent build evidence.
     runs-on: ubuntu-latest

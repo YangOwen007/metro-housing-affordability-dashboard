@@ -2,7 +2,8 @@
 export function validateDataset(dataset) {
   const fail = () => { throw new Error("Invalid dashboard dataset; check schema, dates, and metric values."); };
   if (!dataset || typeof dataset !== "object" ||
-      !Number.isFinite(Date.parse(dataset.updatedAt)) || typeof dataset.source !== "string" ||
+      typeof dataset.updatedAt !== "string" || !Number.isFinite(Date.parse(dataset.updatedAt)) ||
+      typeof dataset.source !== "string" || !dataset.source.trim() ||
       !Array.isArray(dataset.regions) || !dataset.regions.length ||
       !Array.isArray(dataset.observations) || !dataset.observations.length) fail();
   const ids = new Set();
@@ -10,7 +11,7 @@ export function validateDataset(dataset) {
   for (const region of dataset.regions) {
     if (!region || ["id", "cbsaCode", "name", "state", "populationLabel"].some(
       (field) => typeof region[field] !== "string" || !region[field].trim()
-    ) || ids.has(region.id) || codes.has(region.cbsaCode)) fail();
+    ) || !/^\d{5}$/.test(region.cbsaCode) || ids.has(region.id) || codes.has(region.cbsaCode)) fail();
     ids.add(region.id);
     codes.add(region.cbsaCode);
   }
@@ -30,4 +31,7 @@ export function validateDataset(dataset) {
         Math.abs(record.affordabilityPressure - record.medianRent * 1200 / record.medianIncome) > 0.02) fail();
   }
   if (observedIds.size !== ids.size) fail();
+  // A complete shared time window prevents misleading rankings on unequal coverage.
+  const years = new Set(dataset.observations.map((record) => new Date(record.date).getUTCFullYear()));
+  if (keys.size !== ids.size * years.size) fail();
 }

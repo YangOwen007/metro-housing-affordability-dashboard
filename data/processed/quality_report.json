@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "regions": 12,
+  "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "observations": 60,
+  "expectedObservations": 60,
+  "coveragePercent": 100,
+  "checks": {
+    "completeMetroYearGrid": true,
+    "uniqueKeys": true,
+    "finiteNonnegativeMetrics": true,
+    "positiveIncomeAndHousingUnits": true,
+    "validVacancyCounts": true
+  },
+  "interpretation": "Completeness and validity checks do not establish survey accuracy or statistical significance."
+}

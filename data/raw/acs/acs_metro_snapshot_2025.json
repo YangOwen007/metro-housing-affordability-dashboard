@@ -1,0 +1,110 @@
+[
+  {
+    "NAME": "Austin-Round Rock-San Marcos, TX Metro Area",
+    "B25064_001E": "1741",
+    "B25077_001E": "459900",
+    "B19013_001E": "102427",
+    "B25002_001E": "1158734",
+    "B25002_003E": "71588",
+    "metropolitan statistical area/micropolitan statistical area": "12420"
+  },
+  {
+    "NAME": "Miami-Fort Lauderdale-West Palm Beach, FL Metro Area",
+    "B25064_001E": "2151",
+    "B25077_001E": "525700",
+    "B19013_001E": "83261",
+    "B25002_001E": "2728951",
+    "B25002_003E": "325520",
+    "metropolitan statistical area/micropolitan statistical area": "33100"
+  },
+  {
+    "NAME": "San Diego-Chula Vista-Carlsbad, CA Metro Area",
+    "B25064_001E": "2416",
+    "B25077_001E": "927700",
+    "B19013_001E": "110941",
+    "B25002_001E": "1287538",
+    "B25002_003E": "87006",
+    "metropolitan statistical area/micropolitan statistical area": "41740"
+  },
+  {
+    "NAME": "Seattle-Tacoma-Bellevue, WA Metro Area",
+    "B25064_001E": "2121",
+    "B25077_001E": "771100",
+    "B19013_001E": "120018",
+    "B25002_001E": "1769006",
+    "B25002_003E": "107184",
+    "metropolitan statistical area/micropolitan statistical area": "42660"
+  },
+  {
+    "NAME": "Atlanta-Sandy Springs-Roswell, GA Metro Area",
+    "B25064_001E": "1813",
+    "B25077_001E": "407900",
+    "B19013_001E": "94096",
+    "B25002_001E": "2612931",
+    "B25002_003E": "180646",
+    "metropolitan statistical area/micropolitan statistical area": "12060"
+  },
+  {
+    "NAME": "Boston-Cambridge-Newton, MA-NH Metro Area",
+    "B25064_001E": "2221",
+    "B25077_001E": "713900",
+    "B19013_001E": "118759",
+    "B25002_001E": "2093860",
+    "B25002_003E": "118639",
+    "metropolitan statistical area/micropolitan statistical area": "14460"
+  },
+  {
+    "NAME": "Chicago-Naperville-Elgin, IL-IN Metro Area",
+    "B25064_001E": "1620",
+    "B25077_001E": "347700",
+    "B19013_001E": "93989",
+    "B25002_001E": "3944083",
+    "B25002_003E": "235525",
+    "metropolitan statistical area/micropolitan statistical area": "16980"
+  },
+  {
+    "NAME": "Dallas-Fort Worth-Arlington, TX Metro Area",
+    "B25064_001E": "1744",
+    "B25077_001E": "392000",
+    "B19013_001E": "94702",
+    "B25002_001E": "3304893",
+    "B25002_003E": "239053",
+    "metropolitan statistical area/micropolitan statistical area": "19100"
+  },
+  {
+    "NAME": "Denver-Aurora-Centennial, CO Metro Area",
+    "B25064_001E": "1944",
+    "B25077_001E": "626500",
+    "B19013_001E": "107733",
+    "B25002_001E": "1343541",
+    "B25002_003E": "75697",
+    "metropolitan statistical area/micropolitan statistical area": "19740"
+  },
+  {
+    "NAME": "Los Angeles-Long Beach-Anaheim, CA Metro Area",
+    "B25064_001E": "2170",
+    "B25077_001E": "925900",
+    "B19013_001E": "100145",
+    "B25002_001E": "4893871",
+    "B25002_003E": "302408",
+    "metropolitan statistical area/micropolitan statistical area": "31080"
+  },
+  {
+    "NAME": "New York-Newark-Jersey City, NY-NJ Metro Area",
+    "B25064_001E": "1932",
+    "B25077_001E": "691700",
+    "B19013_001E": "102139",
+    "B25002_001E": "8185909",
+    "B25002_003E": "641572",
+    "metropolitan statistical area/micropolitan statistical area": "35620"
+  },
+  {
+    "NAME": "Washington-Arlington-Alexandria, DC-VA-MD-WV Metro Area",
+    "B25064_001E": "2168",
+    "B25077_001E": "612500",
+    "B19013_001E": "131346",
+    "B25002_001E": "2579041",
+    "B25002_003E": "136562",
+    "metropolitan statistical area/micropolitan statistical area": "47900"
+  }
+]

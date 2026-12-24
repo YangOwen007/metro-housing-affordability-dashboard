@@ -4,6 +4,6 @@
     "noEmit": false, "incremental": false, "module": "commonjs", "moduleResolution": "node",
     "outDir": "../.test-build", "rootDir": "..", "plugins": []
   },
-  "include": ["../lib/runtime-config.ts", "../lib/dashboard-data.ts", "../types/dashboard.ts"],
+  "include": ["../lib/runtime-config.ts", "../lib/dashboard-data.ts", "../lib/dashboard-filters.ts", "../lib/dashboard-csv.ts", "../types/dashboard.ts"],
   "exclude": ["../node_modules"]
 }

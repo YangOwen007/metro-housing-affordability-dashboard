@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { PrismaClient } from "@prisma/client";
 import { loadProjectEnv } from "../scripts/env-utils.mjs";
 
@@ -24,10 +25,20 @@ try {
   run(["node_modules/prisma/build/index.js", "migrate", "deploy"]);
   run(["scripts/import_dashboard_to_db.mjs"]);
   run(["scripts/import_dashboard_to_db.mjs"]);
-  assert.equal(await prisma.region.count(), 4);
-  assert.equal(await prisma.metricObservation.count(), 16);
+  const dataset = JSON.parse(readFileSync("data/processed/housing_dashboard_sample.json", "utf8"));
+  assert.equal(await prisma.region.count(), dataset.regions.length);
+  assert.equal(await prisma.metricObservation.count(), dataset.observations.length);
   assert.equal(await prisma.refreshRun.count({ where: { runStatus: "success" } }), 2);
-  console.log("PASS Isolated PostgreSQL migration and repeated import: 4 regions, 16 observations, 2 successful runs.");
+  // Execute the committed SQL and compare it against independent JavaScript arithmetic.
+  const growth = await prisma.$queryRawUnsafe(readFileSync("sql/annual_growth.sql", "utf8"));
+  assert.equal(growth.length, dataset.observations.length);
+  for (const row of growth) {
+    const current = dataset.observations.find((value) => value.regionId === row.region_id && Number(value.date.slice(0, 4)) === row.year);
+    const previous = dataset.observations.find((value) => value.regionId === row.region_id && Number(value.date.slice(0, 4)) === row.year - 1);
+    if (!previous) assert.equal(row.growth_gap_pp, null);
+    else assert.ok(Math.abs(row.growth_gap_pp - ((current.medianRent / previous.medianRent) - (current.medianIncome / previous.medianIncome)) * 100) < 1e-8);
+  }
+  console.log(`PASS Isolated migration, idempotent imports and SQL growth analysis: ${dataset.regions.length} metros, ${dataset.observations.length} records.`);
 } catch {
   console.error("FAIL Isolated database verification; check database access, migrations and import commands.");
   process.exitCode = 1;
